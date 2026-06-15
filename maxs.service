@@ -1,0 +1,21 @@
+[Unit]
+Description=MAXS Core Service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/var/www/maxs-core
+ExecStart=/var/www/maxs-core/maxs serve --base-dir /var/www/maxs-core
+Restart=always
+RestartSec=2
+LimitNOFILE=1048576
+NoNewPrivileges=true
+ReadWritePaths=/var/www/maxs-core
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,36 @@
+{
+  "NAME": "Fast Config",
+  "listen": "0.0.0.0",
+  "port": 443,
+  "sni": "www.cloudflare.com",
+  "transport": {
+    "type": "tls-ws",
+    "path": "/ws",
+    "alpn": [
+      "http/1.1"
+    ],
+    "read_buffer_kb": 128,
+    "write_buffer_kb": 128,
+    "max_frame_kb": 64
+  },
+  "crypto": {
+    "kdf": "hkdf-sha256",
+    "key_exchange": "x25519",
+    "aead": "chacha20-poly1305"
+  },
+  "tls": {
+    "cert_file": "",
+    "key_file": "",
+    "min_version": "1.3"
+  },
+  "limits": {
+    "handshake_timeout_sec": 8,
+    "idle_timeout_sec": 120,
+    "dial_timeout_sec": 8,
+    "max_connections": 30000
+  },
+  "meta": {
+    "profile": "maximum-speed",
+    "udp_relay": "enabled"
+  }
+}
